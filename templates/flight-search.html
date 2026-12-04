@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--BOOTSTRAP CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" 
+    crossorigin="anonymous">
+    <!--BOOTSTRAP ICONS-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <!--MY CUSTOM CSS-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <title>Search Page - FareWatch</title>
+</head>
+<body data-bs-theme="dark">
+    <!--RETURN HOME-->
+    <div class="container d-flex align-items-center text-center mb-2 pt-2 justify-content-center">
+        <a class="btn btn-lg btn-red" href="{{ url_for('home') }}">Return Home</a>
+    </div>
+    <!--Form section div-->
+    <div class="container my-2 rounded-5" style="background-color: #003366;">
+        <form method="POST" action="{{ url_for('search') }}" class="row gx-3 align-items-center">
+            {{ form.hidden_tag() }}
+
+            <!--ORIGIN AIRPORT-->
+            <div class="col-md-3 py-3 px-3 position-relative">
+                {{ form.origin.label(class="form-label text-white lg fw-bold") }}
+                {% if location_detected %}
+                    {{ form.origin(class="form-control form-control-md", value=iata_code, autocomplete="off") }}
+                {% else %}
+                    {{ form.origin(class="form-control form-control-md", autocomplete="off") }}
+                {% endif %}
+                <div id="origin-suggestions" class="list-group position-absolute start-0 end-0 mt-1 shadow d-none z-3"></div>
+            </div>
+
+            <!--SWAP BUTTON-->
+            <div class="col-md-1 py-3 text-center">
+                <button type="button" id="swapBtn" class="btn btn-lg fs-1" data-origin-id="{{ form.origin.id }}" data-destination-id="{{ form.destination.id }}">
+                    🔄️
+                </button>
+            </div>
+
+            <!--DESTINATION AIRPORT-->
+            <div class="col-md-3 py-3 px-3 position-relative">
+                {{ form.destination.label(class="form-label text-white lg fw-bold") }}
+                {% if location_detected %}
+                    {{ form.destination(class="form-control form-control-md", value=random_airport, autocomplete="off") }}
+                {% else %}
+                    {{ form.destination(class="form-control form-control-md", autocomplete="off") }}
+                {% endif %}
+                <div id="destination-suggestions" class="list-group position-absolute start-0 end-0 mt-1 shadow d-none z-3"></div>
+            </div>
+
+            <!--DEPARTURE DATE-->
+            <div class="col-md-2 px-3 border-start border-light">
+                {{ form.depart_date.label(class="form-label text-white sm fw-bold") }}
+                {{ form.depart_date(class="form-control form-control-md") }}
+            </div>
+
+            <!--OPTIONAL RETURN DATE-->
+            <div class="col-md-2 px-3">
+                {{ form.return_date.label(class="form-label text-white sm fw-bold") }}
+                {{ form.return_date(class="form-control form-control-md") }}
+            </div>
+            <!--SUBMIT-->
+            <div class="col-md-1 px-3">
+                {{ form.submit(class="btn btn-red btn-lg") }}
+            </div>
+        </form>
+    </div>
+    <!--HANDLE ERRORS-->
+    {% if error %}
+    <div class="d-flex justify-content-center align-items-center">
+        <div class="alert alert-danger mt-4" role="alert">
+            {{ error }}
+        </div>
+    </div>
+    {% endif %}
+    <!--TABLE FOR IF FLIGHT SEARCH WORKED!-->
+    {% if searched %}
+    <div id="results-section" class="mt-4">
+        {% if flights %} <!--Ensure there are flights even if search worked-->
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Airline</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>Duration</th>
+                        <th>Stops</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody id="flights-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span id="page-info" class="text-secondary small"></span>
+            <div class="btn-group">
+                <button type="button" id="prev-page-btn" class="btn btn-outline-light btn-sm">Previous</button>
+                <button type="button" id="next-page-btn" class="btn btn-outline-light btn-sm">Next</button>
+            </div>
+        </div>
+        
+        <script id="flights-data" type="application/json">
+        {{ flights | tojson }}
+        </script>
+        {% else %}
+        <div class="alert alert-secondary" role="alert">
+            No flights found for that search.
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+<!--BOOTSTRAP JS-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" 
+integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<!--FOR AUTOFILL-->
+<script id="airports-data" type="application/json">
+    {{ major_airports | tojson }}
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

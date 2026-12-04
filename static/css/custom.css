@@ -1,0 +1,79 @@
+/*
+ BACKGROUND PIC FOR HOME SCREEN, CSSS MADE BY AI
+*/
+.hero-section {
+    background: linear-gradient(rgba(33, 37, 41, 0.85), rgba(33, 37, 41, 0.85)), url('../assets/img/delta.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    min-height: 50vh;
+}
+
+/* 
+  AI CSS AGAIN FOR ABOUT PAGE HEADING BG
+*/
+.about-heading-bg {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px; /* Makes the banner taller */
+    overflow: hidden;
+    background: url("../assets/img/champions-gif.gif") 50% 45% / cover no-repeat;
+}
+
+.about-heading-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55); /* Dark tint so text stays readable */
+    z-index: 0;
+}
+
+.about-heading-bg > h1 {
+    position: relative;
+    z-index: 1;
+}
+
+
+/*
+ GOOGLE CUSTOM FONTS
+*/
+:root {
+    --bs-body-font-family: 'Nunito', sans-serif;
+}
+
+/* Optional: If you want headings to use a different font or weight */
+h1, h2, h3, .display-4 {
+    font-family: 'Nunito', sans-serif;
+}
+
+/*
+  CUSTOM BUTTONS
+*/
+
+.btn-red {
+    background-color: #C01933;
+    color: white;
+    border: none;
+}
+
+.btn-red:hover,
+.btn-red:focus {
+    background-color: lightcoral;
+    color: white;
+}
+
+.btn-blue {
+    background-color: #003366;
+    color: white;
+    border: none
+}
+
+.btn-blue:hover
+.btn-blue:focus {
+    background-color: blue;
+    color: white;
+}
